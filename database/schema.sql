@@ -1,73 +1,123 @@
--- 1. O'qituvchilar jadvali (Teachers)
-CREATE TABLE teachers (
-    teacher_id SERIAL PRIMARY KEY,
+-- 001: Asosiy tizim jadvallari (Auth, Kurslar, Darslar, Progress)
+
+-- 1. Foydalanuvchilar va Rollar
+CREATE TABLE users (
+    user_id SERIAL PRIMARY KEY,
     full_name VARCHAR(150) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
     phone_number VARCHAR(25) UNIQUE NOT NULL,
-    specialty VARCHAR(100) NOT NULL,          -- Masalan: 'Backend Developer'
-    experience_years INT DEFAULT 1 CHECK (experience_years >= 0),
+    password_hash VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'student' 
+        CHECK (role IN ('student', 'teacher', 'admin')),
+    avatar_url TEXT,
     is_active BOOLEAN DEFAULT TRUE,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    deleted_at TIMESTAMP NULL
 );
 
--- 2. Kurslar jadvali (Courses - Saytda ko'rsatiladigan kurslar)
+-- 2. O'qituvchilar profili
+CREATE TABLE teacher_profiles (
+    teacher_id INT PRIMARY KEY REFERENCES users(user_id) ON DELETE CASCADE,
+    specialty VARCHAR(100) NOT NULL,
+    bio TEXT,
+    experience_years INT DEFAULT 1 CHECK (experience_years >= 0)
+);
+
+-- 3. Kurslar jadvali
 CREATE TABLE courses (
     course_id SERIAL PRIMARY KEY,
-    title VARCHAR(150) UNIQUE NOT NULL,       -- Masalan: 'Backend Dasturlash'
+    title VARCHAR(150) UNIQUE NOT NULL,
     description TEXT,
+    thumbnail_url TEXT,
     price DECIMAL(12, 2) NOT NULL DEFAULT 0 CHECK (price >= 0),
     duration_months INT DEFAULT 3 CHECK (duration_months > 0),
+    level VARCHAR(20) DEFAULT 'beginner' CHECK (level IN ('beginner', 'intermediate', 'advanced')),
     is_active BOOLEAN DEFAULT TRUE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- 3. Guruhlar jadvali (Groups - Kurs va O'qituvchini bog'laydi)
+-- 4. Guruhlar jadvali
 CREATE TABLE groups (
     group_id SERIAL PRIMARY KEY,
-    group_name VARCHAR(100) UNIQUE NOT NULL,  -- Masalan: 'Backend-12'
+    group_name VARCHAR(100) UNIQUE NOT NULL,
     course_id INT NOT NULL REFERENCES courses(course_id) ON DELETE CASCADE,
-    teacher_id INT REFERENCES teachers(teacher_id) ON DELETE SET NULL,
-    schedule_days VARCHAR(50) NOT NULL,       -- Masalan: 'Dushanba, Chorshanba, Juma'
-    lesson_time VARCHAR(50) NOT NULL,         -- Masalan: '18:00 - 20:00'
+    teacher_id INT REFERENCES users(user_id) ON DELETE SET NULL,
+    schedule_days VARCHAR(50) NOT NULL,
+    lesson_time VARCHAR(50) NOT NULL,
     max_students INT DEFAULT 20 CHECK (max_students > 0),
     start_date DATE NOT NULL,
     status VARCHAR(20) DEFAULT 'recruiting' CHECK (status IN ('recruiting', 'active', 'completed'))
 );
 
--- 4. Kursga yozilishlar jadvali (Enrollments - index.html dagi formaga mos)
+-- 5. Kursga yozilishlar jadvali
 CREATE TABLE enrollments (
     enrollment_id SERIAL PRIMARY KEY,
-    student_name VARCHAR(150) NOT NULL,       -- Formadagi: id="studentName"
-    student_phone VARCHAR(25) NOT NULL,       -- Formadagi: id="studentPhone"
-    course_id INT REFERENCES courses(course_id) ON DELETE SET NULL,
-    course_name VARCHAR(150) NOT NULL,        -- Formadagi: id="selectedCourse"
-    group_id INT REFERENCES groups(group_id) ON DELETE SET NULL, -- Menejer guruhga biriktirganda to'ldiriladi
+    student_id INT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+    course_id INT NOT NULL REFERENCES courses(course_id) ON DELETE CASCADE,
+    group_id INT REFERENCES groups(group_id) ON DELETE SET NULL,
     status VARCHAR(20) DEFAULT 'new' CHECK (status IN ('new', 'contacted', 'enrolled', 'rejected')),
     notes TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-
-    -- Bir xil raqam bilan bitta kursga qayta ariza tashlashni cheklash:
-    UNIQUE(student_phone, course_name)
+    enrolled_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(student_id, course_id)
 );
 
--- 5. Tezkor qidiruv indekslari
+-- 6. Darslar jadvali
+CREATE TABLE lessons (
+    lesson_id SERIAL PRIMARY KEY,
+    course_id INT NOT NULL REFERENCES courses(course_id) ON DELETE CASCADE,
+    title VARCHAR(200) NOT NULL,
+    content TEXT,
+    video_url TEXT,
+    order_number INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(course_id, order_number)
+);
+
+-- 7. Talaba progressi jadvali
+CREATE TABLE lesson_progress (
+    progress_id SERIAL PRIMARY KEY,
+    student_id INT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+    lesson_id INT NOT NULL REFERENCES lessons(lesson_id) ON DELETE CASCADE,
+    is_completed BOOLEAN DEFAULT FALSE,
+    completed_at TIMESTAMP,
+    UNIQUE(student_id, lesson_id)
+);
+-- 002: Kreativ funksiyalar (Sharhlar, Bildirishnomalar, Sertifikatlar) va Indekslar
+
+-- 8. Kursga sharh va reytinglar
+CREATE TABLE course_reviews (
+    review_id SERIAL PRIMARY KEY,
+    course_id INT NOT NULL REFERENCES courses(course_id) ON DELETE CASCADE,
+    student_id INT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+    rating INT NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    comment TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(course_id, student_id)
+);
+
+-- 9. Bildirishnomalar (Bonus +5 ball uchun)
+CREATE TABLE notifications (
+    notification_id SERIAL PRIMARY KEY,
+    user_id INT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+    title VARCHAR(150) NOT NULL,
+    message TEXT NOT NULL,
+    is_read BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 10. Kursni bitirganlik sertifikatlari
+CREATE TABLE certificates (
+    certificate_id SERIAL PRIMARY KEY,
+    student_id INT NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+    course_id INT NOT NULL REFERENCES courses(course_id) ON DELETE CASCADE,
+    certificate_code VARCHAR(50) UNIQUE NOT NULL,
+    issued_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(student_id, course_id)
+);
+
+-- Tezkor qidiruv indekslari
+CREATE INDEX idx_users_role ON users(role);
 CREATE INDEX idx_groups_course ON groups(course_id);
-CREATE INDEX idx_groups_teacher ON groups(teacher_id);
-CREATE INDEX idx_enrollments_phone ON enrollments(student_phone);
-CREATE INDEX idx_enrollments_group ON enrollments(group_id);
-
--- 6. Boshlang'ich test ma'lumotlari (Jamoa tekshirishi uchun)
-INSERT INTO teachers (full_name, phone_number, specialty, experience_years) VALUES
-('Alisher Valiyev', '+998901112233', 'Python & Django Backend', 5),
-('Malika Sobirova', '+998904445566', 'Frontend React JS', 4);
-
-INSERT INTO courses (title, description, price, duration_months) VALUES
-('Backend Dasturlash', 'Python, Django va ma''lumotlar bazasi', 1500000.00, 6),
-('Frontend Dasturlash', 'HTML, CSS, JavaScript va React', 1400000.00, 5);
-
-INSERT INTO groups (group_name, course_id, teacher_id, schedule_days, lesson_time, max_students, start_date) VALUES
-('Backend-01', 1, 1, 'Dushanba, Chorshanba, Juma', '18:30 - 20:30', 20, '2026-12-10'),
-('Frontend-01', 2, 2, 'Seshanba, Payshanba, Shanba', '16:00 - 18:00', 18, '2026-12-12');
-
-INSERT INTO enrollments (student_name, student_phone, course_id, course_name, group_id, status) VALUES
-('Sardor Rahimov', '+998901234567', 1, 'Backend Dasturlash', 1, 'enrolled'),
-('Dilnoza Karimova', '+998939876543', 2, 'Frontend Dasturlash', NULL, 'new');
+CREATE INDEX idx_enrollments_student ON enrollments(student_id);
+CREATE INDEX idx_lessons_course ON lessons(course_id);
+CREATE INDEX idx_progress_student ON lesson_progress(student_id);
