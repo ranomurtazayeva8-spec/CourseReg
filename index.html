@@ -3,44 +3,177 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CourseReg — Kurslarga yozilish platformasi</title>
+    <title>CourseReg — Kurslarga onlayn yozilish platformasi</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://googleapis.com" rel="stylesheet">
 </head>
 <body>
 
-    <header>
-        <h1>CourseReg Platformasi</h1>
-        <p>O'zingizga mos kursni tanlang va onlayn ro'yxatdan o'ting</p>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">Course<span>Reg</span></a>
+            <ul class="nav-links">
+                <li><a href="#courses">Kurslar ro‘yxati</a></li>
+                <li><a href="#my-registrations">Mening arizalarim <span id="regCount" class="badge-count">0</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-content">
+            <span class="badge">🚀 2026-yilgi qabul ochiq</span>
+            <h1>O‘zingizga mos kursni tanlang va darhol yoziling</h1>
+            <p>Har bir kursning o‘zida ism-familiya, email va telefon raqamingizni qoldiring. Batafsil ma’lumot va lokatsiya uchun kurs sarlavhasiga bosing.</p>
+        </div>
     </header>
 
-    <main>
-        <section id="courses">
-            <h2>Mavjud kurslar</h2>
-            <div class="course-list">
-                <div class="course-card">
-                    <h3>Frontend Dasturlash</h3>
-                    <p>HTML, CSS, JavaScript va React asoslari.</p>
-                    <button onclick="selectCourse('Frontend Dasturlash')">Yozilish</button>
-                </div>
-                <div class="course-card">
-                    <h3>Backend Dasturlash</h3>
-                    <p>Python, Django va ma'lumotlar bazasi.</p>
-                    <button onclick="selectCourse('Backend Dasturlash')">Yozilish</button>
-                </div>
+    <main class="container">
+        <section id="courses" class="section">
+            <div class="section-header">
+                <h2>Mavjud kurslar ro‘yxati</h2>
+                <p>Yo‘nalishni tanlang va yonidagi forma orqali ro‘yxatdan o‘ting</p>
             </div>
-        </section>
 
-        <section id="register-form">
-            <h2>Kursga ro'yxatdan o'tish</h2>
-            <form id="courseForm">
-                <input type="text" id="studentName" placeholder="Ism-familiyangiz" required>
-                <input type="tel" id="studentPhone" placeholder="Telefon raqamingiz (+998...)" required>
-                <input type="text" id="selectedCourse" placeholder="Tanlangan kurs" readonly required>
-                <button type="submit">Ariza yuborish</button>
-            </form>
-        </section>
-    </main>
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterCourses('all', this)">Barchasi (6)</button>
+                <button class="filter-btn" onclick="filterCourses('dasturlash', this)">Dasturlash</button>
+                <button class="filter-btn" onclick="filterCourses('dizayn', this)">Dizayn & Marketing</button>
+                <button class="filter-btn" onclick="filterCourses('xavfsizlik', this)">Kiberxavfsizlik</button>
+            </div>
 
-    <script src="add.js"></script>
-</body>
-</html>
+            <div class="course-list" id="courseList">
+                <!-- 1-kurs -->
+                <div class="course-row-card" data-category="dasturlash">
+                    <div class="course-info-side" onclick="openCourseModal('frontend')">
+                        <div class="info-top">
+                            <span class="tag-pill indigo">🔥 Top kurs</span>
+                            <span class="info-hint">ℹ️ Batafsil va lokatsiya</span>
+                        </div>
+                        <h3>💻 Frontend Dasturlash</h3>
+                        <p>HTML5, CSS3, JavaScript (ES6+) va React asoslari orqali zamonaviy veb-saytlar yaratish.</p>
+                        <div class="info-bottom">
+                            <span>⏱ 4 oy</span>
+                            <span>👨‍🏫 Jamshid Aliyev</span>
+                            <strong>💳 600 000 so'm/oy</strong>
+                        </div>
+                    </div>
+
+                    <form class="inline-reg-form" onsubmit="submitCourseForm(event, 'Frontend Dasturlash')">
+                        <h4>Kursga yozilish</h4>
+                        <input type="text" name="fullName" placeholder="Ism va familiyangiz *" required>
+                        <input type="email" name="email" placeholder="Email manzilingiz *" required>
+                        <input type="tel" name="phone" placeholder="Telefon raqam (+998...) *" required>
+                        <button type="submit" class="btn-enroll">Ro‘yxatdan o‘tish</button>
+                        <div class="form-feedback"></div>
+                    </form>
+                </div>
+
+                <!-- 2-kurs -->
+                <div class="course-row-card" data-category="dasturlash">
+                    <div class="course-info-side" onclick="openCourseModal('backend')">
+                        <div class="info-top">
+                            <span class="tag-pill emerald">⚡ Talabgir</span>
+                            <span class="info-hint">ℹ️ Batafsil va lokatsiya</span>
+                        </div>
+                        <h3>⚙️ Backend Dasturlash</h3>
+                        <p>Python, Django, REST API va PostgreSQL ma'lumotlar bazasi bilan murakkab tizimlar qurish.</p>
+                        <div class="info-bottom">
+                            <span>⏱ 5 oy</span>
+                            <span>👨‍🏫 Sardor Rahimov</span>
+                            <strong>💳 700 000 so'm/oy</strong>
+                        </div>
+                    </div>
+
+                    <form class="inline-reg-form" onsubmit="submitCourseForm(event, 'Backend Dasturlash')">
+                        <h4>Kursga yozilish</h4>
+                        <input type="text" name="fullName" placeholder="Ism va familiyangiz *" required>
+                        <input type="email" name="email" placeholder="Email manzilingiz *" required>
+                        <input type="tel" name="phone" placeholder="Telefon raqam (+998...) *" required>
+                        <button type="submit" class="btn-enroll">Ro‘yxatdan o‘tish</button>
+                        <div class="form-feedback"></div>
+                    </form>
+                </div>
+
+                <!-- 3-kurs -->
+                <div class="course-row-card" data-category="dizayn">
+                    <div class="course-info-side" onclick="openCourseModal('uiux')">
+                        <div class="info-top">
+                            <span class="tag-pill purple">🎨 Ijodiy</span>
+                            <span class="info-hint">ℹ️ Batafsil va lokatsiya</span>
+                        </div>
+                        <h3>✨ UI/UX Dizayn</h3>
+                        <p>Figma dasturida foydalanuvchilar uchun qulay, zamonaviy veb va mobil interfeyslar dizayni.</p>
+                        <div class="info-bottom">
+                            <span>⏱ 3 oy</span>
+                            <span>👩‍🏫 Malika Karimova</span>
+                            <strong>💳 550 000 so'm/oy</strong>
+                        </div>
+                    </div>
+
+                    <form class="inline-reg-form" onsubmit="submitCourseForm(event, 'UI/UX Dizayn')">
+                        <h4>Kursga yozilish</h4>
+                        <input type="text" name="fullName" placeholder="Ism va familiyangiz *" required>
+                        <input type="email" name="email" placeholder="Email manzilingiz *" required>
+                        <input type="tel" name="phone" placeholder="Telefon raqam (+998...) *" required>
+                        <button type="submit" class="btn-enroll">Ro‘yxatdan o‘tish</button>
+                        <div class="form-feedback"></div>
+                    </form>
+                </div>
+
+                <!-- 4-kurs -->
+                <div class="course-row-card" data-category="dasturlash">
+                    <div class="course-info-side" onclick="openCourseModal('flutter')">
+                        <div class="info-top">
+                            <span class="tag-pill sky">📱 Mobil</span>
+                            <span class="info-hint">ℹ️ Batafsil va lokatsiya</span>
+                        </div>
+                        <h3>📲 Flutter Mobil Dasturlash</h3>
+                        <p>Dart tili va Flutter freymvorki yordamida bir vaqtda Android hamda iOS ilovalar yaratish.</p>
+                        <div class="info-bottom">
+                            <span>⏱ 5 oy</span>
+                            <span>👨‍🏫 Bekzod Tursunov</span>
+                            <strong>💳 750 000 so'm/oy</strong>
+                        </div>
+                    </div>
+
+                    <form class="inline-reg-form" onsubmit="submitCourseForm(event, 'Flutter Mobil Dasturlash')">
+                        <h4>Kursga yozilish</h4>
+                        <input type="text" name="fullName" placeholder="Ism va familiyangiz *" required>
+                        <input type="email" name="email" placeholder="Email manzilingiz *" required>
+                        <input type="tel" name="phone" placeholder="Telefon raqam (+998...) *" required>
+                        <button type="submit" class="btn-enroll">Ro‘yxatdan o‘tish</button>
+                        <div class="form-feedback"></div>
+                    </form>
+                </div>
+
+                <!-- 5-kurs -->
+                <div class="course-row-card" data-category="xavfsizlik">
+                    <div class="course-info-side" onclick="openCourseModal('cyber')">
+                        <div class="info-top">
+                            <span class="tag-pill red">🛡️ Xavfsizlik</span>
+                            <span class="info-hint">ℹ️ Batafsil va lokatsiya</span>
+                        </div>
+                        <h3>🔐 Kiberxavfsizlik</h3>
+                        <p>Kompaniya tarmoqlari va veb-saytlarini kiberhujumlardan himoya qilish hamda zaifliklarni aniqlash.</p>
+                        <div class="info-bottom">
+                            <span>⏱ 4 oy</span>
+                            <span>👨‍🏫 Otabek Yusupov</span>
+                            <strong>💳 800 000 so'm/oy</strong>
+                        </div>
+                    </div>
+
+                    <form class="inline-reg-form" onsubmit="submitCourseForm(event, 'Kiberxavfsizlik')">
+                        <h4>Kursga yozilish</h4>
+                        <input type="text" name="fullName" placeholder="Ism va familiyangiz *" required>
+                        <input type="email" name="email" placeholder="Email manzilingiz *" required>
+                        <input type="tel" name="phone" placeholder="Telefon raqam (+998...) *" required>
+                        <button type="submit" class="btn-enroll">Ro‘yxatdan o‘tish</button>
+                        <div class="form-feedback"></div>
+                    </form>
+                </div>
+
+                <!-- 6-kurs -->
+                <div class="course-row-card" data-category="dizayn">
+                    <div class="course-info-side" onclick="openCourseModal('smm')">
+
+
