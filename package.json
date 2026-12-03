@@ -1,0 +1,26 @@
+{
+  "name": "coursereg",
+  "version": "1.0.0",
+  "description": "A digital platform for course registration and educational management.\r T\u0000e\u0000a\u0000m\u0000 \u0000L\u0000e\u0000a\u0000d\u0000:\u0000 \u0000R\u0000a\u0000n\u0000o\u0000\r\u0000 \u0000T\u0000e\u0000a\u0000m\u0000 \u0000L\u0000e\u0000a\u0000d\u0000:\u0000 \u0000R\u0000a\u0000n\u0000o\u0000\r\u0000 \u0000",
+  "main": "add.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ranomurtazayeva8-spec/CourseReg.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ranomurtazayeva8-spec/CourseReg/issues"
+  },
+  "homepage": "https://github.com/ranomurtazayeva8-spec/CourseReg#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "sqlite3": "^6.0.1"
+  }
+}
