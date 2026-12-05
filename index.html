@@ -184,3 +184,58 @@
 
 
 
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kirish — EduStart</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-top">
+        <div>
+          <div class="brand" id="authBrand">EduStart</div>
+          <p class="muted" id="authSubtitle">Kurslarga yozilish uchun login va parolni kiriting</p>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <select id="langSelect" class="select" style="width:auto; padding:6px 8px;">
+            <option value="uz">UZ</option>
+            <option value="ru">RU</option>
+            <option value="en">EN</option>
+          </select>
+          <button id="themeBtn" class="btn btn-outline btn-sm" type="button">🌓</button>
+        </div>
+      </div>
+
+      <h2 id="authTitle" style="margin-bottom: 16px;">Tizimga kirish</h2>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginInput">Login / Email</label>
+          <input id="loginInput" class="input" type="text" placeholder="masalan: sardor yoki admin" />
+          <div class="error-text" id="loginError"></div>
+        </div>
+
+        <div class="field">
+          <label for="passwordInput">Parol</label>
+          <input id="passwordInput" class="input" type="password" placeholder="Kamida 4 belgi" />
+          <div class="error-text" id="passwordError"></div>
+        </div>
+
+        <button id="submitBtn" class="btn btn-primary" style="width:100%;" type="submit">
+          Kirish
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="i18n.js"></script>
+  <script src="api.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

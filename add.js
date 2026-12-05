@@ -175,7 +175,105 @@ function filterCourses(category, btnElement) {
         card.style.display = (category === 'all' || card.dataset.category === category) ? 'grid' : 'none';
     });
 }
+const TRANSLATIONS = {
+  uz: {
+    brand: "EduStart",
+    loginTitle: "Tizimga kirish",
+    loginSubtitle: "Kurslarga yozilish uchun login va parolni kiriting",
+    loginBtn: "Kirish",
+    logoutBtn: "Chiqish",
+    coursesTab: "Kurslar (6+)",
+    profileTab: "Kabinetim",
+    adminTab: "Admin panel",
+    searchPlaceholder: "Kurs nomi yoki ustoz bo'yicha qidirish...",
+    allCategories: "Barcha yo'nalishlar",
+    onlySaved: "Faqat sevimlilar",
+    resetFilters: "Tozalash",
+    enrollBtn: "Kursga yozilish",
+    enrolledBadge: "Siz yozilgansiz ✅",
+    detailsBtn: "Batafsil",
+    myCoursesTitle: "Mening kurslarim",
+    cancelEnrollBtn: "Bekor qilish",
+    profileTitle: "Profil ma'lumotlari",
+    saveProfileBtn: "Saqlash",
+    confirmEnrollTitle: "Kursga yozilishni tasdiqlash",
+    confirmBtn: "Tasdiqlash",
+    cancelBtn: "Yopish",
+    addCourseTitle: "Yangi kurs qo'shish",
+    addCourseBtn: "Kurs qo'shish",
+    deleteBtn: "O'chirish",
+    enrollmentsListTitle: "Yozilgan o'quvchilar ro'yxati"
+  },
+  ru: {
+    brand: "EduStart",
+    loginTitle: "Вход в систему",
+    loginSubtitle: "Введите логин и пароль для записи на курсы",
+    loginBtn: "Войти",
+    logoutBtn: "Выйти",
+    coursesTab: "Курсы",
+    profileTab: "Кабинет",
+    adminTab: "Админ панель",
+    searchPlaceholder: "Поиск по названию курса или преподавателю...",
+    allCategories: "Все направления",
+    onlySaved: "Только избранное",
+    resetFilters: "Сбросить",
+    enrollBtn: "Записаться",
+    enrolledBadge: "Вы записаны ✅",
+    detailsBtn: "Подробнее",
+    myCoursesTitle: "Мои курсы",
+    cancelEnrollBtn: "Отменить",
+    profileTitle: "Данные профиля",
+    saveProfileBtn: "Сохранить",
+    confirmEnrollTitle: "Подтверждение записи",
+    confirmBtn: "Подтвердить",
+    cancelBtn: "Закрыть",
+    addCourseTitle: "Добавить курс",
+    addCourseBtn: "Добавить",
+    deleteBtn: "Удалить",
+    enrollmentsListTitle: "Список записанных студентов"
+  },
+  en: {
+    brand: "EduStart",
+    loginTitle: "Sign In",
+    loginSubtitle: "Enter your login and password to enroll in courses",
+    loginBtn: "Sign In",
+    logoutBtn: "Logout",
+    coursesTab: "Courses",
+    profileTab: "My Cabinet",
+    adminTab: "Admin Panel",
+    searchPlaceholder: "Search by course title or instructor...",
+    allCategories: "All categories",
+    onlySaved: "Saved only",
+    resetFilters: "Reset",
+    enrollBtn: "Enroll now",
+    enrolledBadge: "Enrolled ✅",
+    detailsBtn: "Details",
+    myCoursesTitle: "My Enrolled Courses",
+    cancelEnrollBtn: "Cancel",
+    profileTitle: "Profile Settings",
+    saveProfileBtn: "Save changes",
+    confirmEnrollTitle: "Confirm Enrollment",
+    confirmBtn: "Confirm",
+    cancelBtn: "Close",
+    addCourseTitle: "Add New Course",
+    addCourseBtn: "Add Course",
+    deleteBtn: "Delete",
+    enrollmentsListTitle: "Enrolled Students"
+  }
+};
 
+function getLang() {
+  return localStorage.getItem("platform_lang_v1") || "uz";
+}
+
+function setLang(lang) {
+  localStorage.setItem("platform_lang_v1", lang);
+}
+
+function t(key) {
+  const lang = getLang();
+  return (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) || TRANSLATIONS.uz[key] || key;
+}
 
 
 
