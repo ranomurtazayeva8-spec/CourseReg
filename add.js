@@ -344,3 +344,5 @@ Object.assign(coursesData,{cpp:{tag:'Sport dasturlash',title:'C++ va Algoritmlar
 document.querySelectorAll('.course-info-side').forEach(s=>{const ex={cpp:'6 yillik tajriba • ICPC Finalist | Toshkent sh., Universitet kochasi 4-uy',gamedev:'5 yillik tajriba • Unity Game Developer | Toshkent sh., Beruniy 12-uy',devops:'8 yillik tajriba • Senior DevOps Engineer | Toshkent sh., IT Park 2-bino',buxgalteriya:'10 yillik tajriba • Bosh hisobchi | Toshkent sh., Muqimiy 15-uy'};const m=(s.getAttribute('onclick')||'').match(/'([^']+)'/);if(m&&ex[m[1]]&&!s.innerHTML.includes('Ustoz haqida')){const b=document.createElement('div');b.style.cssText='margin-top:12px;padding:10px 12px;background:#f8fafc;border-left:3px solid #4f46e5;border-radius:8px;font-size:13px;color:#334155;';b.innerHTML='<strong>Ustoz haqida & Manzil:</strong> '+ex[m[1]];s.appendChild(b);}});
 
 document.addEventListener('DOMContentLoaded',()=>{const list=document.getElementById('courseList');document.querySelectorAll('.course-row-card').forEach(c=>{if(c.parentElement!==list)list.appendChild(c);});});
+
+
