@@ -839,3 +839,145 @@ th {
 
 
 
+
+/* === MUKAMMAL ZAMONAVIY DIZAYN (FUNKSIYALARGA TEGMAGAN HOLDA) === */
+@import url('https://googleapis.com');
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+  background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 50%, #f8fafc 100%) !important;
+  color: #0f172a !important;
+  line-height: 1.6 !important;
+}
+
+/* Yuqori menyu (Navbar) */
+.navbar {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* Hero qismi (Tepadagi asosiy banner) */
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #312e81 100%) !important;
+  color: #ffffff !important;
+  padding: 64px 20px !important;
+  border-radius: 0 0 32px 32px !important;
+  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.3) !important;
+  margin-bottom: 32px !important;
+}
+.hero h1 { color: #ffffff !important; font-weight: 800 !important; letter-spacing: -0.02em !important; }
+.hero p { color: #cbd5e1 !important; }
+.hero .badge {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #e0e7ff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  padding: 6px 16px !important;
+  border-radius: 999px !important;
+}
+
+/* Qidiruv va Filtr tugmalari */
+#courseSearch, .search-box input {
+  border-radius: 14px !important;
+  border: 1.5px solid #cbd5e1 !important;
+  padding: 14px 18px !important;
+  box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.05) !important;
+  transition: all 0.2s ease !important;
+}
+#courseSearch:focus, .search-box input:focus {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15) !important;
+  outline: none !important;
+}
+
+.filter-btn {
+  border-radius: 999px !important;
+  padding: 9px 20px !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+.filter-btn.active {
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px -3px rgba(37, 99, 235, 0.4) !important;
+}
+
+/* Kurs kartochkalari (2 ustunli tekis dizayn) */
+.course-row-card {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-left: 5px solid #2563eb !important;
+  border-radius: 20px !important;
+  padding: 26px !important;
+  margin-bottom: 22px !important;
+  box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.07) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+.course-row-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 20px 40px -12px rgba(37, 99, 235, 0.15) !important;
+  border-color: #93c5fd !important;
+}
+
+/* Kurs sarlavhasi, yorliqlar va narx */
+.course-info-side h3 {
+  font-size: 1.45rem !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+}
+.tag-pill {
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  padding: 5px 14px !important;
+}
+.info-bottom span {
+  background: #f1f5f9 !important;
+  padding: 5px 12px !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+}
+.info-bottom strong {
+  background: #ecfdf5 !important;
+  color: #047857 !important;
+  border: 1px solid #a7f3d0 !important;
+  padding: 5px 14px !important;
+  border-radius: 8px !important;
+  font-weight: 800 !important;
+}
+
+/* Ro'yxatdan o'tish formasi */
+.inline-reg-form {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  padding: 20px !important;
+}
+.inline-reg-form input {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  padding: 11px 14px !important;
+}
+.inline-reg-form input:focus {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+  outline: none !important;
+}
+.btn-enroll {
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border-radius: 11px !important;
+  padding: 13px !important;
+  box-shadow: 0 8px 18px -4px rgba(37, 99, 235, 0.4) !important;
+  transition: all 0.2s ease !important;
+}
+.btn-enroll:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 24px -4px rgba(79, 70, 229, 0.5) !important;
+}
+
+/* Pastki ortiqcha auth-wrapper yashirin turishi uchun */
+.auth-wrapper { display: none !important; }
